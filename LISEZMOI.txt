@@ -1,0 +1,7 @@
+TP CINEMA - EF Core / LINQ / Multitiers (.NET 8)
+
+1. Ouvrir CinemaTP.sln dans Visual Studio 2022
+2. Verifier la chaine de connexion dans Cinema.DAL/CinemaContext.cs
+3. Creer la base avec les migrations (voir l'enonce, Partie 1)
+4. Completer Cinema.BLL/Services/FilmService.cs (exercices 1 a 9)
+5. Definir Cinema.Presentation comme projet de demarrage et tester via le menu
