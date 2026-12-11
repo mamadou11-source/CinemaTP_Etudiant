@@ -40,7 +40,11 @@ public class FilmService
     public List<FilmDto> GetAll()
     {
         // TODO 1
-        throw new NotImplementedException("Exercice 1 : GetAll");
+      var films = _context.Films
+            .Include(f => f.Genre)
+            .OrderBy(f => f.Titre)
+            .ToList();
+        return films.Select(f => ConvertirEnDto(f)).ToList();
     }
 
     // =====================================================================
@@ -50,7 +54,13 @@ public class FilmService
     public FilmDto? GetById(int id)
     {
         // TODO 2
-        throw new NotImplementedException("Exercice 2 : GetById");
+        var film = _context.Films
+            .Include(f => f.Genre)
+            .FirstOrDefault(f => f.Id == id);
+        if (film == null)
+            return null;
+
+            return ConvertirEnDto(film);
     }
 
     // =====================================================================
@@ -60,7 +70,13 @@ public class FilmService
     public List<FilmDto> RechercherParTitre(string mot)
     {
         // TODO 3
-        throw new NotImplementedException("Exercice 3 : RechercherParTitre");
+        var films = _context.Films
+        .Include(f => f.Genre)
+        .Where(f => f.Titre.Contains(mot))
+        .OrderBy(f => f.Titre)
+        .ToList();
+
+        return films.Select(f => ConvertirEnDto(f)).ToList();
     }
 
     // =====================================================================
@@ -70,7 +86,14 @@ public class FilmService
     public List<FilmDto> GetParGenre(int genreId)
     {
         // TODO 4
-        throw new NotImplementedException("Exercice 4 : GetParGenre");
+        var films = _context.Films
+        .Include(f => f.Genre)
+        .Where(f => f.GenreId == genreId)
+        .OrderBy(f => f.Titre)
+        .ToList();
+
+        return films.Select(f => ConvertirEnDto(f)).ToList();
+
     }
 
     // =====================================================================
@@ -80,7 +103,13 @@ public class FilmService
     public List<FilmDto> GetMeilleursFilms(int n)
     {
         // TODO 5
-        throw new NotImplementedException("Exercice 5 : GetMeilleursFilms");
+        var films = _context.Films
+        .Include(f => f.Genre)
+        .OrderByDescending(f => f.Note)
+        .Take(n)
+        .ToList();
+
+        return films.Select(f => ConvertirEnDto(f)).ToList();
     }
 
     // =====================================================================
@@ -92,13 +121,16 @@ public class FilmService
     public int NombreFilms()
     {
         // TODO 6a
-        throw new NotImplementedException("Exercice 6a : NombreFilms");
+        return _context.Films.Count();
     }
 
     public double DureeMoyenne()
     {
         // TODO 6b
-        throw new NotImplementedException("Exercice 6b : DureeMoyenne");
+        if (!_context.Films.Any())
+            return 0;
+
+        return _context.Films.Average(f => f.DureeMinutes);
     }
 
     // =====================================================================
@@ -111,7 +143,17 @@ public class FilmService
     public void Ajouter(FilmDto dto)
     {
         // TODO 7
-        throw new NotImplementedException("Exercice 7 : Ajouter");
+        var film = new Film
+        {
+            Titre = dto.Titre,
+            Annee = dto.Annee,
+            DureeMinutes = dto.DureeMinutes,
+            Note = dto.Note,
+            GenreId = dto.GenreId
+        };
+
+        _context.Films.Add(film);
+        _context.SaveChanges();
     }
 
     // =====================================================================
@@ -123,7 +165,13 @@ public class FilmService
     public bool ModifierNote(int id, double nouvelleNote)
     {
         // TODO 8
-        throw new NotImplementedException("Exercice 8 : ModifierNote");
+        var film = _context.Films.FirstOrDefault(f => f.Id == id);
+        if (film == null)
+            return false;
+
+        film.Note = nouvelleNote;
+        _context.SaveChanges();
+        return true;
     }
 
     // =====================================================================
@@ -134,7 +182,13 @@ public class FilmService
     public bool Supprimer(int id)
     {
         // TODO 9
-        throw new NotImplementedException("Exercice 9 : Supprimer");
+        var film = _context.Films.FirstOrDefault(f => f.Id == id);
+        if (film == null)
+            return false;
+
+        _context.Films.Remove(film);
+        _context.SaveChanges();
+        return true;
     }
 
     // =====================================================================
@@ -144,6 +198,12 @@ public class FilmService
     public List<GenreStatDto> NombreFilmsParGenre()
     {
         // TODO BONUS
-        throw new NotImplementedException("Bonus : NombreFilmsParGenre");
+        return _context.Genres
+               .Select(g => new GenreStatDto
+               {
+                   GenreNom = g.Nom,
+                   NombreFilms = g.Films.Count()
+               })
+               .ToList();
     }
 }

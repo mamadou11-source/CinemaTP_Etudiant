@@ -1,0 +1,14 @@
+Q1. Combien de tables voyez-vous ? Lesquelles ?
+Nous voyons 3 tables 
+- Films
+- Genres
+- __EFMigrationsHistory
+
+Q2. Quel est le nom de la clé étrangère dans la table Films ?
+GenreId qui fait référence à la clé primaire Id de la table Genres.
+
+Q3. Combien de films contient la table Films ? D'où viennent-ils ?
+La table Films contient 11 films au départ ils proviennent des données initiales définies avec HasData dans CinemaContext.
+
+Q4. À quoi sert la table __EFMigrationsHistory ?
+Elle permet à Entity Framework Core de conserver l'historique des migrations appliquées à la base de données.
