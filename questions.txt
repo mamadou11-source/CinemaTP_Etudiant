@@ -12,3 +12,22 @@ La table Films contient 11 films au départ ils proviennent des données initial
 
 Q4. À quoi sert la table __EFMigrationsHistory ?
 Elle permet à Entity Framework Core de conserver l'historique des migrations appliquées à la base de données.
+
+A1. Quelles sont maintenant les tables de CinemaDb ?
+Réponse :
+- Films
+- Genres
+- Salles
+- Seances
+- __EFMigrationsHistory
+
+A2. Combien de lignes contiennent Salles et Seances ?
+
+Réponse :
+- Salles : 3 lignes.
+- Seances : 9 lignes.
+
+A3. Cette fois avez-vous utilisé Add-Migration ? Pourquoi ?
+
+Réponse : Non. j'ai utilisé Database First. Les tables ont été créées directement dans
+SQL Server avec un script SQL fourni je vais ensuite générer les classes C# automatiquement avec la commande Scaffold.

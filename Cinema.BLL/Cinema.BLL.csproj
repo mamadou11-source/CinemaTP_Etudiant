@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Cinema.DAL\Cinema.DAL.csproj" />
+    <ProjectReference Include="..\Cinema.DAL.DataFirst\Cinema.DAL.DataFirst.csproj" />
   </ItemGroup>
 
 </Project>
